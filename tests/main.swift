@@ -1,3 +1,4 @@
+import Foundation
 // Plain checks for the picking rules. Run with ./tests/run.sh - no simulator needed.
 let everything = Set(LunchData.foods.map(\.id))
 func all(_ rules: Rules) -> [Idea] { Meal.allCases.flatMap { LunchPicker.ideas($0, picked: everything, rules: rules) } }
@@ -76,4 +77,9 @@ precondition(!kiwi.due(102) && kiwi.due(103) && !Tried(offered: 10, ate: 2, last
 let again = kiwi.offered(ate: true, 103)
 precondition(again == Tried(offered: 2, ate: 1, lastDay: 103))
 precondition(Tried.decode(again.encode("kiwi"))?.0 == "kiwi" && Tried.decode(again.encode("kiwi"))?.1 == again)
+let zone = TimeZone(identifier: "America/New_York")!
+func day(_ time: String) -> Int { LunchPicker.localDay(ISO8601DateFormatter().date(from: time)!, zone: zone) }
+// 6:30 pm and 8 pm there are the same day; 12:30 am is the next one.
+precondition(day("2026-12-16T23:30:00Z") == day("2026-12-17T01:00:00Z"))
+precondition(day("2026-12-17T05:30:00Z") == day("2026-12-16T23:30:00Z") + 1)
 print("All checks passed")

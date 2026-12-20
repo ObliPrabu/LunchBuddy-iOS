@@ -162,6 +162,11 @@ enum LunchPicker {
             }
     }
 
+    /// Days since 1970 by the clock on the wall, so a new day starts at local midnight.
+    static func localDay(_ date: Date, zone: TimeZone = .current) -> Int {
+        Int((date.timeIntervalSince1970 + Double(zone.secondsFromGMT(for: date))) / 86_400)
+    }
+
     /// What goes in the lunchbox besides the main dish.
     static let packing = ["\u{1F964} A drink", "\u{1F34E} A fruit", "\u{1F36A} A snack", "\u{1F944} A spoon or fork",
                           "\u{1F9FB} A napkin", "\u{2744}\u{FE0F} An ice pack"]

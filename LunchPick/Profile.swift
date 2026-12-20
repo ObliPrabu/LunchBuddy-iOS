@@ -61,7 +61,7 @@ final class Profile: ObservableObject {
 
     var tried: [String: Tried] { Dictionary(tries.compactMap(Tried.decode)) { first, _ in first } }
 
-    static var today: Int { Int(Date().timeIntervalSince1970 / 86_400) }
+    static var today: Int { LunchPicker.localDay(Date()) }
 
     func offer(_ food: String, ate: Bool) {
         let now = (tried[food] ?? Tried()).offered(ate: ate, Profile.today)
@@ -112,8 +112,7 @@ final class Profile: ObservableObject {
         if kid == id { choose(kids.first { $0 != id }!) }
         kids.removeAll { $0 == id }
         names[String(id)] = nil
-        for name in ["diet", "glutenFree", "blockedFoods", "blockedAllergens", "usual", "favorites", "liked",
-                     "disliked", "plan"] {
+        for name in Self.lists + ["diet", "glutenFree", "plan"] {
             defaults.removeObject(forKey: key(name, id))
         }
     }
