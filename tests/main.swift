@@ -82,4 +82,6 @@ func day(_ time: String) -> Int { LunchPicker.localDay(ISO8601DateFormatter().da
 // 6:30 pm and 8 pm there are the same day; 12:30 am is the next one.
 precondition(day("2026-12-16T23:30:00Z") == day("2026-12-17T01:00:00Z"))
 precondition(day("2026-12-17T05:30:00Z") == day("2026-12-16T23:30:00Z") + 1)
+precondition(LunchPicker.videoLink(.youtube, "Mac & cheese").hasPrefix("https://www.youtube.com/results?search_query=Mac%20%26%20cheese%20recipe"))
+precondition(LunchPicker.videoLink(.instagram, "Mac & cheese") == "https://www.instagram.com/explore/tags/maccheeserecipe/")
 print("All checks passed")

@@ -23,7 +23,7 @@ struct SignInView: View {
             .frame(maxWidth: .infinity)
         }
         .background(Color.page)
-        .alert("LunchBag Buddy", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
+        .alert("Lunch Buddy", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
             Button("OK") {}
         } message: {
             Text(message ?? "")
@@ -38,7 +38,7 @@ struct SignInView: View {
             .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
             .padding(.top, 40)
             .accessibilityHidden(true)
-        Text("Welcome to LunchBag Buddy").font(.largeTitle.bold()).multilineTextAlignment(.center)
+        Text("Welcome to Lunch Buddy").font(.largeTitle.bold()).multilineTextAlignment(.center)
         Text("Know what to feed your kid in seconds.")
             .foregroundStyle(.secondary).multilineTextAlignment(.center)
             .padding(.bottom, 28)

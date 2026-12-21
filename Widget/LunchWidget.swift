@@ -32,7 +32,7 @@ struct LunchProvider: TimelineProvider {
         guard days.indices.contains(index) else {
             return LunchEntry(date: date, title: "Weekend", lines: ["No school lunch today."])
         }
-        let week = UserDefaults(suiteName: "group.com.obliprabu.lunchbagbuddy")?
+        let week = UserDefaults(suiteName: "group.com.obliprabu.lunchbuddy")?
             .dictionary(forKey: "lunches") as? [String: [String]]
         let lines = week?[days[index]] ?? []
         return LunchEntry(date: date, title: "Today's lunch", lines: lines.isEmpty ? ["Nothing planned."] : lines)

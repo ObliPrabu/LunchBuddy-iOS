@@ -109,7 +109,7 @@ struct FamilyCard: View {
                     .textSelection(.enabled)
                 Text("Anyone with this code can see and change your family, so only give it to the other parent.")
                     .font(.footnote).foregroundStyle(.secondary)
-                ShareLink("Send the code", item: "Our LunchBag Buddy family code: \(Family.pretty(code))")
+                ShareLink("Send the code", item: "Our Lunch Buddy family code: \(Family.pretty(code))")
                     .buttonStyle(.bordered)
                 Button("Stop sharing") { stopping = true }.buttonStyle(.bordered)
             } else {

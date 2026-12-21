@@ -3,7 +3,7 @@
 <plist version="1.0"><dict>
     <key>keychain-access-groups</key>
     <array>
-        <string>$(AppIdentifierPrefix)com.obliprabu.lunchbagbuddy</string>
+        <string>$(AppIdentifierPrefix)com.obliprabu.lunchbuddy</string>
         <string>$(AppIdentifierPrefix)com.google.GIDSignIn</string>
     </array>
 </dict></plist>

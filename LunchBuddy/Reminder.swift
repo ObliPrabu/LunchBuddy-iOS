@@ -8,7 +8,7 @@ enum Planned {
     /// The widget runs separately, so the lunches are left where both can read them.
     static func publish(_ profile: Profile) {
         let week = Dictionary(uniqueKeysWithValues: LunchPicker.days.map { ($0, profile.lunches($0)) })
-        UserDefaults(suiteName: "group.com.obliprabu.lunchbagbuddy")?.set(week, forKey: "lunches")
+        UserDefaults(suiteName: "group.com.obliprabu.lunchbuddy")?.set(week, forKey: "lunches")
         WidgetCenter.shared.reloadAllTimelines()
         remind(profile, week: week)
     }

@@ -90,10 +90,10 @@ func vector(_ file: String, dp: Int, art: Double, withBackground: Bool) throws {
     try xml.write(toFile: file, atomically: true, encoding: .utf8)
 }
 
-let assets = "LunchPick/Assets.xcassets"
+let assets = "LunchBuddy/Assets.xcassets"
 png("\(assets)/AppIcon.appiconset/icon.png", size: 1024, art: 1.2)
 png("\(assets)/Logo.imageset/logo.png", size: 384, art: 1.2)
-let res = NSHomeDirectory() + "/AndroidStudioProjects/LunchPick/app/src/main/res"
+let res = NSHomeDirectory() + "/AndroidStudioProjects/LunchBuddy/app/src/main/res"
 // Android masks the icon to a circle or squircle, so the drawing sits smaller there.
 try vector("\(res)/drawable/ic_launcher_foreground.xml", dp: 108, art: 0.82, withBackground: false)
 try vector("\(res)/mipmap-anydpi/ic_launcher.xml", dp: 48, art: 1.1, withBackground: true)

@@ -3,7 +3,7 @@ import GoogleSignIn
 import SwiftUI
 
 @main
-struct LunchPickApp: App {
+struct LunchBuddyApp: App {
     init() {
         // Firebase only starts once its config file has been added to the app.
         if Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil {

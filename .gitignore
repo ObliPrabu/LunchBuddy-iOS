@@ -2,5 +2,5 @@ build/
 *.xcodeproj/
 .DS_Store
 GoogleService-Info.plist
-LunchPick/GoogleService-Info.plist
-LunchPick/Admin.plist
+LunchBuddy/GoogleService-Info.plist
+LunchBuddy/Admin.plist

@@ -22,6 +22,11 @@ struct RecipeView: View {
     private let clock = Timer.publish(every: 0.5, on: .main, in: .common).autoconnect()
     private var missing: [String] { shown.needs.filter { !ticked.contains("food:\($0)") } }
 
+    @Environment(\.openURL) private var openURL
+    private func open(_ site: VideoSite) {
+        if let url = URL(string: LunchPicker.videoLink(site, shown.name)) { openURL(url) }
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
@@ -44,6 +49,15 @@ struct RecipeView: View {
                         row("step:\(index)", "\(index + 1). \(step)")
                         if let minutes = LunchPicker.stepMinutes(step) { timerButton(index, minutes) }
                     }
+                }
+                Card {
+                    Text("Watch how it's made").font(.headline)
+                    PrimaryButton(title: "\u{25B6} YouTube (best step-by-step)") { open(.youtube) }
+                    ForEach([VideoSite.tiktok, .instagram, .facebook], id: \.self) { site in
+                        Button(site.rawValue) { open(site) }.buttonStyle(.bordered)
+                    }
+                    Text("Don't have TikTok? Switch to a YouTube, Instagram or Facebook video.")
+                        .font(.footnote).foregroundStyle(.secondary)
                 }
                 LabelWarning()
                 Button("All done! \u{1F389}") { rate = true }

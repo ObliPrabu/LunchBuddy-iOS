@@ -128,7 +128,25 @@ struct Idea: Identifiable {
 /// LunchPicker.kt - change both together. Gluten-free is not a filter: every
 /// food with gluten has a gluten-free version in shops, so the screens relabel
 /// those foods instead (see `Food.label`).
+/// Video sites a recipe can be watched on. YouTube is first because it explains steps best.
+enum VideoSite: String, CaseIterable {
+    case youtube = "YouTube", tiktok = "TikTok", instagram = "Instagram", facebook = "Facebook"
+}
+
 enum LunchPicker {
+    /// A search for this dish on the chosen site (we link to searches, so links never go stale).
+    static func videoLink(_ site: VideoSite, _ dishName: String) -> String {
+        let q = "\(dishName) recipe for kids".addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? ""
+        switch site {
+        case .youtube: return "https://www.youtube.com/results?search_query=\(q)"
+        case .tiktok: return "https://www.tiktok.com/search?q=\(q)"
+        case .instagram:
+            let tag = String(dishName.lowercased().filter { $0.isLetter || $0.isNumber })
+            return "https://www.instagram.com/explore/tags/\(tag)recipe/"
+        case .facebook: return "https://www.facebook.com/search/videos/?q=\(q)"
+        }
+    }
+
     static let maxMissing = 2
 
     /// Foods that cost more, so dishes without them are the budget ones.

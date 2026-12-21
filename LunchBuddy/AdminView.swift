@@ -121,7 +121,7 @@ struct AdminView: View {
     private func writeEmail(_ addresses: [String], hidden: Bool) {
         var parts = URLComponents()
         parts.scheme = "mailto"
-        var items = [URLQueryItem(name: "subject", value: "LunchBag Buddy")]
+        var items = [URLQueryItem(name: "subject", value: "Lunch Buddy")]
         if hidden { items.append(URLQueryItem(name: "bcc", value: addresses.joined(separator: ","))) }
         else { parts.path = addresses.joined(separator: ",") }
         parts.queryItems = items
