@@ -84,6 +84,8 @@ final class Profile: ObservableObject {
     }
     /// Day of the week to dish name, for this kid.
     @Published var plan: [String: String] { didSet { defaults.set(plan, forKey: key("plan")) } }
+    /// A cuisine id for each day of the week that has one chosen.
+    @Published var dayCuisine: [String: String] { didSet { defaults.set(dayCuisine, forKey: key("dayCuisine")) } }
     /// The shopping list is one for the household, as are its ticks.
     @Published var shopping: Set<String> { didSet { save(shopping, "shopping") } }
     @Published var bought: Set<String> { didSet { save(bought, "bought") } }
@@ -112,7 +114,7 @@ final class Profile: ObservableObject {
         if kid == id { choose(kids.first { $0 != id }!) }
         kids.removeAll { $0 == id }
         names[String(id)] = nil
-        for name in Self.lists + ["diet", "glutenFree", "plan"] {
+        for name in Self.lists + ["diet", "glutenFree", "plan", "dayCuisine"] {
             defaults.removeObject(forKey: key(name, id))
         }
     }
@@ -132,6 +134,7 @@ final class Profile: ObservableObject {
         disliked = load("disliked")
         tries = load("tries")
         plan = defaults.dictionary(forKey: key("plan")) as? [String: String] ?? [:]
+        dayCuisine = defaults.dictionary(forKey: key("dayCuisine")) as? [String: String] ?? [:]
     }
 
     // The first kid keeps the plain names, so nothing saved before kids existed is lost.
@@ -189,6 +192,7 @@ final class Profile: ObservableObject {
                 "diet": defaults.string(forKey: key("diet", id)) ?? Diet.everything.rawValue,
                 "glutenFree": defaults.bool(forKey: key("glutenFree", id)),
                 "plan": defaults.dictionary(forKey: key("plan", id)) as? [String: String] ?? [:],
+                "dayCuisine": defaults.dictionary(forKey: key("dayCuisine", id)) as? [String: String] ?? [:],
             ]
             for list in Self.lists { kid[list] = (defaults.stringArray(forKey: key(list, id)) ?? []).sorted() }
             return kid
@@ -209,6 +213,7 @@ final class Profile: ObservableObject {
             defaults.set(kid["diet"] as? String, forKey: key("diet", id))
             defaults.set(kid["glutenFree"] as? Bool ?? false, forKey: key("glutenFree", id))
             defaults.set(kid["plan"] as? [String: String] ?? [:], forKey: key("plan", id))
+            defaults.set(kid["dayCuisine"] as? [String: String] ?? [:], forKey: key("dayCuisine", id))
             for list in Self.lists { defaults.set(kid[list] as? [String] ?? [], forKey: key(list, id)) }
         }
         kids = ids
@@ -232,7 +237,7 @@ final class Profile: ObservableObject {
 
     private func wipeKids() {
         for id in kids {
-            for name in Self.lists + ["diet", "glutenFree", "plan"] { defaults.removeObject(forKey: key(name, id)) }
+            for name in Self.lists + ["diet", "glutenFree", "plan", "dayCuisine"] { defaults.removeObject(forKey: key(name, id)) }
         }
     }
 
@@ -264,6 +269,7 @@ final class Profile: ObservableObject {
         disliked = []
         tries = []
         plan = [:]
+        dayCuisine = [:]
         choose(kid)
     }
 

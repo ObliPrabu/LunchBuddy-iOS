@@ -114,7 +114,7 @@ struct WeekView: View {
                 AppearanceButton()
                 Text("This week").font(.largeTitle.bold())
                 KidPicker()
-                Text("School lunches, Monday to Friday.").foregroundStyle(.secondary)
+                Text("Lunches for every day, weekends too. Pick a cuisine for each day if you like.").foregroundStyle(.secondary)
                 PackingCard()
                 PrimaryButton(title: "Fill my week") {
                     if profile.plan.isEmpty { fill() } else { replacing = true }
@@ -133,8 +133,15 @@ struct WeekView: View {
                         if let dish, safe {
                             Button("See the recipe") { cooking = dish }.buttonStyle(.bordered)
                         }
+                        Menu("Cuisine: \(cuisine(day).title)") {
+                            ForEach(Cuisine.allCases) { option in
+                                Button(option.title) {
+                                    profile.dayCuisine[day] = option == .any ? nil : option.rawValue
+                                }
+                            }
+                        }
                         Menu("Choose") {
-                            ForEach(choices, id: \.name) { choice in
+                            ForEach(choices.filter { cuisine(day) == .any || $0.cuisines.contains(cuisine(day).rawValue) }, id: \.name) { choice in
                                 Button(choice.name) { profile.plan[day] = choice.name }
                             }
                         }
@@ -179,10 +186,17 @@ struct WeekView: View {
         Set(profile.plan.values.compactMap { dishes[$0] }.filter { LunchPicker.isSafe($0, profile.rules) }.flatMap(\.needs))
     }
 
+    private func cuisine(_ day: String) -> Cuisine {
+        profile.dayCuisine[day].flatMap(Cuisine.init(rawValue:)) ?? .any
+    }
+
     private func fill() {
         let week = LunchPicker.planWeek(rules: profile.rules, usual: profile.usual, liked: profile.liked,
-                                        disliked: profile.disliked, budget: profile.budget)
-        profile.plan = Dictionary(uniqueKeysWithValues: zip(LunchPicker.days, week.map(\.name)))
+                                        disliked: profile.disliked, budget: profile.budget,
+                                        cuisines: LunchPicker.days.map { cuisine($0) })
+        var plan: [String: String] = [:]
+        for (day, dish) in zip(LunchPicker.days, week) { plan[day] = dish?.name }
+        profile.plan = plan
     }
 }
 
@@ -327,7 +341,7 @@ struct PackingCard: View {
     @EnvironmentObject private var profile: Profile
 
     var body: some View {
-        let weekday = Calendar.current.component(.weekday, from: Date()) - 2
+        let weekday = (Calendar.current.component(.weekday, from: Date()) + 5) % 7
         let main = LunchPicker.days.indices.contains(weekday) ? profile.lunches(LunchPicker.days[weekday]) : []
         let packed = profile.packed
         Card {

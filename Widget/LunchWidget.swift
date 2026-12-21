@@ -27,11 +27,8 @@ struct LunchProvider: TimelineProvider {
     }
 
     private func entry(for date: Date) -> LunchEntry {
-        let days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
-        let index = Calendar.current.component(.weekday, from: date) - 2
-        guard days.indices.contains(index) else {
-            return LunchEntry(date: date, title: "Weekend", lines: ["No school lunch today."])
-        }
+        let days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+        let index = (Calendar.current.component(.weekday, from: date) + 5) % 7
         let week = UserDefaults(suiteName: "group.com.obliprabu.lunchbuddy")?
             .dictionary(forKey: "lunches") as? [String: [String]]
         let lines = week?[days[index]] ?? []

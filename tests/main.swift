@@ -54,8 +54,12 @@ let rated = LunchPicker.ideas(.lunch, picked: everything, rules: Rules(),
 precondition(rated.first!.dish.name == plain.last!.dish.name && rated.last!.dish.name == plain.first!.dish.name)
 let vegan = Rules(diet: .vegan, blockedAllergens: ["Peanut"])
 let week = LunchPicker.planWeek(rules: vegan, usual: [], liked: ["Chickpea salad"], disliked: ["Avocado toast"])
-precondition(Set(week.map(\.name)).count == 5 && week.first!.name == "Chickpea salad")
-precondition(week.allSatisfy { LunchPicker.isSafe($0, vegan) && $0.meals.contains("lunch") && $0.name != "Avocado toast" })
+precondition(Set(week.map { $0!.name }).count == 7 && week.first!!.name == "Chickpea salad")
+precondition(week.allSatisfy { LunchPicker.isSafe($0!, vegan) && $0!.meals.contains("lunch") && $0!.name != "Avocado toast" })
+let themed: [Cuisine] = [.italian, .any, .mexican, .any, .indian, .thai, .japanese]
+let themedWeek = LunchPicker.planWeek(rules: Rules(), usual: [], liked: [], disliked: [], cuisines: themed)
+precondition(themedWeek.count == 7 && Set(themedWeek.map { $0!.name }).count == 7)
+for (cuisine, dish) in zip(themed, themedWeek) where cuisine != .any { precondition(dish!.cuisines.contains(cuisine.rawValue), "\(cuisine)") }
 precondition(LunchPicker.stepMinutes("usually 8 to 12 minutes.") == 8)
 precondition(LunchPicker.stepMinutes("Cook 2 more minutes.") == 2)
 precondition(LunchPicker.stepMinutes("Freeze for about 1 hour until firm.") == 60)
@@ -68,7 +72,7 @@ for meal in Meal.allCases {
     let cheap = LunchPicker.ideas(meal, picked: everything, rules: Rules(), budget: true)
     precondition(cheap.count >= 3 && cheap.allSatisfy { LunchPicker.isBudget($0.dish) }, "budget \(meal)")
 }
-precondition(LunchPicker.planWeek(rules: Rules(), usual: [], liked: [], disliked: [], budget: true).count == 5)
+precondition(LunchPicker.planWeek(rules: Rules(), usual: [], liked: [], disliked: [], budget: true).count == 7)
 let used = LunchPicker.useUp(picked: ["potato", "chicken", "carrot", "peas"], rules: Rules())
 precondition(used.first?.dish.name == "Chicken and potatoes" && used.allSatisfy { $0.missing.count <= LunchPicker.maxMissing })
 precondition(LunchPicker.useUp(picked: ["chicken"], rules: Rules(diet: .vegan)).isEmpty)

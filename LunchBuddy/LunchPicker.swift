@@ -196,22 +196,28 @@ enum LunchPicker {
             .map(\.id))
     }
 
-    static let days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+    static let days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
-    /// Lunches for Monday to Friday: different dishes, safe for this kid and never
+    /// Lunches for every day of the week, each day with its own cuisine if chosen: different dishes, safe for this kid and never
     /// ones they turned down. Liked ones come first, then those needing least
     /// beyond what is normally given. Ties are shuffled so weeks differ.
     static func planWeek(rules: Rules, usual: Set<String>, liked: Set<String>, disliked: Set<String>,
-                         budget: Bool = false) -> [Dish] {
+                         budget: Bool = false, cuisines: [Cuisine] = []) -> [Dish?] {
         let unsafe = unsafeFoods(rules)
         func rank(_ dish: Dish) -> (Int, Int) {
             (liked.contains(dish.name) ? 0 : 1, dish.needs.filter { !usual.contains($0) }.count)
         }
-        let found = Catalog.dishes
+        let pool = Catalog.dishes
             .filter { $0.meals.contains(Meal.lunch.id) && unsafe.isDisjoint(with: $0.needs) && !disliked.contains($0.name) && (!budget || isBudget($0)) }
             .shuffled()
             .sorted { rank($0) < rank($1) }
-        return Array(found.prefix(days.count))
+        var used = Set<String>()
+        return days.indices.map { i in
+            let cuisine = i < cuisines.count ? cuisines[i] : Cuisine.any
+            let pick = pool.first { !used.contains($0.name) && (cuisine == .any || $0.cuisines.contains(cuisine.id)) }
+            if let pick { used.insert(pick.name) }
+            return pick
+        }
     }
 
     /// How long to set a timer for a step, or nil if it names no time. The lower number, to check early.
